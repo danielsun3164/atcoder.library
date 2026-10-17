@@ -104,8 +104,8 @@ public class SccGraph {
 		for (int i = 0; i < groupNum; i++) {
 			groups[i] = new ArrayList<>();
 		}
-		for (int i = 0; i < n; i++) {
-			groups[ids.edges[i]].add(0, i);
+		for (int i = n - 1; i >= 0; i--) {
+			groups[ids.edges[i]].add(i);
 		}
 		return groups;
 	}
