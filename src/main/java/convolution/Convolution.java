@@ -298,13 +298,13 @@ class Convolution {
 		long[] c3 = convolution(a, b, (int) MOD3);
 
 		long[] c = new long[(n + m) - 1];
+		long[] offset = { 0L, 0L, M1M2M3, 2 * M1M2M3, 3 * M1M2M3 };
 		for (int i = 0; i < ((n + m) - 1); i++) {
 			long x = 0L;
 			x += ((c1[i] * i1) % MOD1) * M2M3;
 			x += ((c2[i] * i2) % MOD2) * M1M3;
 			x += ((c3[i] * i3) % MOD3) * M1M2;
 			int diff = (int) safeMod(c1[i] - safeMod(x, MOD1), MOD1);
-			long[] offset = { 0L, 0L, M1M2M3, 2 * M1M2M3, 3 * M1M2M3 };
 			x -= offset[diff % 5];
 			c[i] = x;
 		}
@@ -368,7 +368,9 @@ class Convolution {
 	 * @return x mod m
 	 */
 	static long safeMod(long x, long m) {
-		x %= m;
+		if ((x >= m) || (x <= -m)) {
+			x %= m;
+		}
 		if (x < 0) {
 			x += m;
 		}
