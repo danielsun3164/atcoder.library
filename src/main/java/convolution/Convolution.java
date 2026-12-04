@@ -368,11 +368,14 @@ class Convolution {
 	 * @return x mod m
 	 */
 	static long safeMod(long x, long m) {
-		if ((x >= m) || (x <= -m)) {
+		if ((x >= 2 * m) || (x <= -m)) {
 			x %= m;
 		}
 		if (x < 0) {
 			x += m;
+		}
+		if (x >= m) {
+			x -= m;
 		}
 		return x;
 	}
